@@ -1,295 +1,416 @@
-# Security+ SY0-701 — Concept Walkthrough
+# Security+ SY0-801 (V8) - Concept Walkthrough
 
-Quick-reference guide for persistent problem areas and reinforcement topics. Mental models, mnemonics, and decision rules.
-
----
-
-## 1. CASB — "The Bouncer at the Cloud Door"
-
-**CASB (Cloud Access Security Broker)** sits between your employees and all their cloud apps. Three jobs:
-
-- **Discovers** what cloud apps employees are using (shadow IT — "who's sneaking into which clubs?")
-- **Assesses risk** of each app ("is this club safe or sketchy?")
-- **Enforces policy** ("you can go to approved clubs, blocked from sketchy ones")
-
-### CASB vs DLP
-
-DLP (Data Loss Prevention) doesn't care about *which app* — it cares about *what data* is moving. DLP flags "someone is emailing a spreadsheet with SSNs" whether via Outlook, Gmail, or USB. CASB cares about *the app itself* — "why are 50 employees using an unapproved file-sharing service?"
-
-### The Who/How/What/Where Model
-
-| Question | Tool | Key Word |
-|----------|------|----------|
-| **WHO** is accessing which cloud app? | CASB | "broker" = bouncer |
-| **HOW** is our cloud infrastructure configured? | CSPM | "posture" = configuration |
-| **WHAT** is running inside our cloud? | CWPP | "workload" = containers, VMs |
-| **WHERE** is sensitive data going? | DLP | "loss" = data leaving |
-
-### Exam Decision Tree
-
-1. "Employee using unauthorized SaaS apps" or "shadow IT" → **CASB**
-2. "Misconfigured cloud storage" or "open S3 bucket" → **CSPM**
-3. "Protecting containers/VMs/serverless" or "runtime protection" → **CWPP**
-4. "Sensitive data being emailed/copied/exfiltrated" → **DLP**
-5. "Combines CWPP + CSPM into one platform" → **CNAPP**
-
-### Exam trigger: **"shadow IT"** or **"unauthorized cloud apps"** = CASB, full stop.
+Quick-reference for SY0-801 (V8): persistent confusions, new V8 topics, mental models, and decision rules. Pair with hands-on practice; no exam dumps.
 
 ---
 
-## 2. NIST CSF — "The Blueprint, Not the Building Code"
+## 1. CASB - "The Bouncer at the Cloud Door"
 
-### The "Building a House" Model
+**CASB (Cloud Access Security Broker)** gives visibility and control over cloud app use; inline (proxy) or API-based. Jobs: **discover** shadow IT, **assess** app risk, **enforce** policy, apply **DLP/threat protection**. In V8, it is one component of **SSE/SASE**.
 
-| Framework | Analogy | Key Word |
-|-----------|---------|----------|
-| **NIST CSF** | Blueprint/floor plan | "framework" = strategic structure |
-| **NIST SP 800-53** | Building code | "federal" = mandatory, 900+ controls |
-| **ISO 27001** | Home inspection certificate | "certification" = auditable, international |
-| **CIS Controls** | Prioritized to-do list | "prioritized" = practical, ranked |
+**CASB vs DLP:** CASB asks *which app and who*; DLP asks *what data is moving* (e.g., an SSN sent via Outlook, USB, or cloud).
 
-**NIST CSF (Cybersecurity Framework)** says "you need a kitchen, a bathroom, bedrooms" — but doesn't say what brand of faucet. High-level, voluntary. Six core functions: **Govern, Identify, Protect, Detect, Respond, Recover.** Show this to the board.
+| Question | Tool | Key word |
+|---|---|---|
+| Who uses which cloud app? | CASB | app visibility, shadow IT |
+| How is cloud infrastructure configured? | CSPM | posture = configuration |
+| What runs inside the cloud? | CWPP | workload = VM, container, function |
+| Where is sensitive data going? | DLP | content = data loss |
 
-**NIST SP 800-53** has 900+ specific requirements: "outlets must be X inches from the floor, wiring must be Y gauge." Hand this to the security engineer, not the board.
+**Decision:** shadow IT → **CASB**; public bucket/overbroad IAM → **CSPM**; workload runtime → **CWPP**; data exfiltration → **DLP**; CSPM + CWPP suite → **CNAPP**. **Trigger:** "unauthorized cloud apps" / "shadow IT" → **CASB**.
 
-**ISO 27001** — an auditor comes, checks your house, gives you a certificate. International, certifiable. Establishes an ISMS (Information Security Management System).
+---
 
-**CIS Controls** — "First install smoke detectors. Then deadbolts. Then a security system." Practical, ranked by impact, community-driven.
+## 2. NIST CSF - "The Blueprint, Not the Building Code"
 
-### Exam Trigger Words
+| Framework | Analogy | Key word |
+|---|---|---|
+| **NIST CSF** | Blueprint | voluntary, outcome-based framework |
+| **NIST SP 800-53** | Building code | federal control catalog, prescriptive |
+| **ISO/IEC 27001** | Inspection certificate | international, certifiable ISMS |
+| **CIS Controls** | Prioritized to-do list | ranked, practical, implementation groups |
+
+**NIST CSF 2.0** functions: **Govern, Identify, Protect, Detect, Respond, Recover**; Govern was added in CSF 2.0. **SP 800-53** is the detailed federal control catalog; **SP 800-171** adapts it for nonfederal contractors handling **CUI (Controlled Unclassified Information)**. **ISO 27001** certifies an ISMS.
 
 | You see... | Pick... |
-|-----------|---------|
-| "voluntary," "starting point," "core functions," "Identify/Protect/Detect/Respond/Recover" | **NIST CSF** |
-| "federal agency," "mandatory," "900+ controls," "prescriptive," "control catalog" | **NIST 800-53** |
-| "international," "certification," "ISMS," "audit" | **ISO 27001** |
-| "prioritized," "implementation groups," "practical," "community-driven" | **CIS Controls** |
-
-### Also know: NIST 800-171
-
-- **800-53** = federal agencies + their own systems
-- **800-171** = contractors handling CUI (Controlled Unclassified Information). Derived from 800-53 but smaller scope.
+|---|---|
+| "voluntary," "core functions," "board" | **NIST CSF** |
+| "federal agency," "control catalog" | **NIST SP 800-53** |
+| "contractor," "CUI" | **NIST SP 800-171** |
+| "international," "certifiable ISMS" | **ISO 27001** |
+| "prioritized," "implementation groups" | **CIS Controls** |
 
 ---
 
-## 3. DPIA vs RoPA — "The Safety Inspection vs the Inventory"
+## 3. DPIA vs RoPA - "The Safety Inspection vs the Inventory"
 
-Imagine you run a warehouse.
+**RoPA (Record of Processing Activities)** = the **inventory** of personal-data processing: what, why, who receives it, where stored, retention. Maintained continuously (GDPR Art. 30). "RoPA = Rolodex of Processing Activities."
 
-**RoPA (Record of Processing Activities)** = the warehouse **inventory**. Lists *everything* you store: what, where from, why, how long, who sees it. Maintained continuously. Every warehouse needs one. GDPR Article 30. Mnemonic: **"RoPA = Rolodex of Processing Activities."**
-
-**DPIA (Data Protection Impact Assessment)** = the **safety inspection** before accepting hazardous materials. Done *before* high-risk processing (biometrics, mass surveillance, health profiling). Evaluates risks, proportionality, mitigation. GDPR Article 35. Mnemonic: **"DPIA = Danger Probe In Advance."**
-
-### Decision Rule
+**DPIA (Data Protection Impact Assessment)** = the **safety inspection before risky work**: done *before* high-risk processing (biometrics, health profiling, mass monitoring, new tech) to assess risks and mitigations (GDPR Art. 35). "DPIA = Danger Probe In Advance."
 
 | You see... | Pick... |
-|-----------|---------|
-| "What data do we process and why?" | **RoPA** (the catalog) |
-| "Is this new project risky for privacy?" | **DPIA** (the risk check) |
-| "Maintain ongoing documentation of all processing" | **RoPA** |
-| "Before launching," "new system," "evaluate risks," "high-risk" | **DPIA** |
+|---|---|
+| "What data do we process and why?" / "maintain ongoing documentation" | **RoPA** (catalog) |
+| "Before launching," "new system," "high-risk processing," "assess risk" | **DPIA** (project check) |
 
-You always have the inventory. You only do the safety inspection for dangerous items.
+Every organization maintains the inventory; only high-risk work gets the impact assessment.
 
 ---
 
-## 4. MSA — "The Umbrella Contract"
+## 4. Agreements - "Umbrella, Job Order, Handshake"
 
-### The "Hiring a Contractor" Model
+| Agreement | Analogy | Binding? | Key word |
+|---|---|---|---|
+| **MOU** | Coffee handshake | Normally no | intent, cooperation, no firm commitment |
+| **MOA** | Signed responsibilities charter | Yes, per obligations | formal roles and obligations |
+| **MSA** | Umbrella contract | Yes | master terms: liability, IP, payment, termination |
+| **SOW** | Project work order | Yes | deliverables, timeline, scope, price |
+| **BPA** | Purchasing account | Yes | pre-negotiated terms/pricing for repeat purchases |
 
-| Agreement | Analogy | Binding? | Key Word |
-|-----------|---------|----------|----------|
-| **MOU** | Handshake over coffee | No | "intent," "non-binding" |
-| **MSA** | Umbrella contract | Yes | "general terms," "governs relationship" |
-| **SOW** | Specific job order | Yes | "deliverables," "timeline," "this project" |
-| **BPA** | Pre-negotiated pricing | Yes | "repeat purchases," "pricing" |
+- **MOU vs MOA:** MOU = "we intend to work together" (no teeth). MOA = formal commitments and responsibilities. "MOU = Mostly Our Understanding"; "MOA = Mutually Obligated Agreement."
+- **MSA vs SOW:** MSA is signed once for the relationship; each project gets an SOW under it. "MSA = Master = boss contract"; "SOW = Specific Order of Work."
+- **BPA:** Blanket Purchase Agreement for repeat procurement; not in SY0-801's 5.3 agreement list. Don't confuse it with **MOA** (formal obligations).
+- **Nearby:** **SLA** = service target with remedies; **SLO** = measurable target in an SLA; **NDA** = confidentiality only.
 
-**MOU (Memorandum of Understanding)** = "We'd like to work together." Not legally binding. Either side walks away. Mnemonic: **"MOU = Mostly Our Understanding"** — just intent, no teeth.
-
-**MSA (Master Service Agreement)** = the umbrella you sign once. Covers liability, IP, disputes, confidentiality, payment terms, termination. Does NOT say what specific work will be done. Governs for years. Mnemonic: **"MSA = Master = the boss contract."**
-
-**SOW (Statement of Work)** = specific job order under the MSA. "This project, these deliverables, this timeline, this price." Each project gets its own SOW. Mnemonic: **"SOW = Specific Order of Work."**
-
-**BPA (Blanket Purchase Agreement)** = pre-negotiated pricing for repeat purchases. "500 widgets/month at $10 each all year." Government procurement, commodities.
-
-### The MSA-SOW Relationship
-
-MSA = umbrella. SOW = rain under the umbrella. You don't renegotiate the MSA for each project.
-
-### The MSA vs MOU Trap
-
-Both establish relationships. The difference: **MOU has no legal teeth, MSA is a binding contract.** If the question mentions *any* legal terms (liability, IP, indemnification, disputes) → MSA, not MOU.
-
-### Exam Trigger Words
-
-| You see... | Pick... |
-|-----------|---------|
-| "informal," "mutual intent," "non-binding" | **MOU** |
-| "overarching terms," "umbrella," "governs relationship," "multiple projects," legal terms | **MSA** |
-| "specific deliverables," "timeline," "scope," "particular project" | **SOW** |
-| "pre-negotiated pricing," "repeat purchases" | **BPA** |
+**Triggers:** non-binding intent → **MOU**; binding obligations → **MOA**; umbrella commercial terms → **MSA**; deliverables/timeline → **SOW**; repeat-purchase pricing → **BPA**.
 
 ---
 
-## 5. XDR vs SOAR — "One Platform vs Many Tools"
+## 5. XDR vs SOAR - "One Platform vs the Conductor"
 
-**XDR (Extended Detection and Response)** = one unified platform that collects and correlates data across endpoints, email, network, cloud. Single pane of glass. Detects threats across layers, responds automatically. Super-EDR that extends beyond endpoints.
+| Tool / idea | Job | Trigger |
+|---|---|---|
+| **SIEM** | Collect, correlate, and alert on logs | "log correlation," "single log view" |
+| **XDR** | One platform with native telemetry and detection/response across endpoint, network, email, cloud | "single platform across layers" |
+| **SOAR** | Playbooks and case management that orchestrate existing tools and automate steps | "playbook across firewall, IdP, ticketing" |
+| **Automation** | Execute one rule-based task | "auto-disable account" |
+| **Orchestration** | Coordinate multiple tasks/tools end to end | "connect scanner, ticket, firewall" |
 
-**SOAR (Security Orchestration, Automation, and Response)** = the conductor that makes *different tools* dance together via playbooks. Doesn't replace SIEM, firewall, EDR — orchestrates them. "SIEM alert → SOAR playbook → block IP on firewall + disable account in AD + ticket in ServiceNow."
-
-### The One-Liner
-
-- **XDR** = one platform does everything
-- **SOAR** = makes your existing tools dance together
-
-| You see... | Pick... |
-|-----------|---------|
-| "single platform," "cross-layer detection," "unified" | **XDR** |
-| "automates responses across multiple tools," "playbook," "orchestrate" | **SOAR** |
+**XDR is a platform; SOAR is the conductor.** XDR has native cross-layer telemetry and response; SOAR connects existing tools (SIEM, firewall, EDR, ticketing, IdP), and its playbook may call XDR. XDR does not replace multi-vendor SOAR workflows.
 
 ---
 
-## 6. UEBA — "The Behavioral Baseline"
+## 6. UEBA - "The Behavioral Baseline"
 
-**UEBA (User and Entity Behavior Analytics)** builds a behavioral baseline of "normal" for each user/device, then alerts on deviations.
+**UEBA (User and Entity Behavior Analytics)** learns "normal" for each user, host, and entity, then alerts on deviations. A SIEM rule fires on "5 failed logins in 10 minutes"; UEBA notices Bob (normally New York, 8 a.m.) logging in from Romania at 3 a.m. and opening an unfamiliar finance share. No static rule fired.
 
-**SIEM (Security Information and Event Management)** uses static rules: "alert if 5 failed logins in 10 minutes."
-
-**UEBA** learns that Bob always logs in from New York, 8am-6pm, work laptop. Bob suddenly logs in from Romania at 3am from an unknown device, accesses finance share he's never touched → UEBA flags it. No static rule was violated.
-
-### Exam Trigger Words
-
-"Unusual behavior," "baseline deviation," "never accessed before," "abnormal pattern," "outside normal hours from unusual location" → **UEBA**, not SIEM.
+Modern SIEMs often embed UEBA; V8 **AI-augmented baselines** (4.6) apply the idea broadly. Tune baselines: an anomaly is a clue, not a verdict. **Trigger:** "unusual behavior," "baseline deviation," "never accessed before" → **UEBA**.
 
 ---
 
-## 7. SCAP — "The Vulnerability Scanning Standard"
+## 7. SCAP - "The Scanner's Common Language"
 
-**SCAP (Security Content Automation Protocol)** = standardized language for automated vulnerability scanning and compliance checking. Not a product — the *standard* products use.
+**SCAP (Security Content Automation Protocol)** is NIST's standard for expressing and automating vulnerability, configuration, and compliance checks. It is not a scanner; it is the common language scanners and benchmarks use. Components: **CVE**, **CCE** (configuration), **CPE** (platform), **CVSS**, checklists (**XCCDF/OVAL**).
 
-Every scanner (Nessus, Qualys) needs common vocabulary. SCAP provides it through:
-- **CVE (Common Vulnerabilities and Exposures)** — the identifier (CVE-2024-XXXX)
-- **CVSS (Common Vulnerability Scoring System)** — the score (9.1 = critical)
-- **CCE (Common Configuration Enumeration)** — configuration issues
+| World | Standard | Purpose |
+|---|---|---|
+| Vulnerability/configuration scanning | **SCAP** | automated checks, CIS/STIG benchmark compliance |
+| Threat intelligence sharing | **STIX/TAXII** | STIX = structured threat info (JSON); TAXII = transport protocol |
 
-### SCAP vs STIX — Two Separate Worlds
-
-| World | Protocol | Purpose |
-|-------|----------|---------|
-| Vulnerability management | **SCAP** | Scanning, compliance, benchmarks |
-| Threat intelligence | **STIX/TAXII** | Sharing IOCs between organizations |
-
-"Automate CIS benchmark compliance" = SCAP. "Share threat intel between ISACs" = STIX/TAXII.
-
-### CVE vs CVSS (exam trap)
-
-- **CVE** = the **identifier**. "CVE-2024-12345" — a name for a specific vulnerability.
-- **CVSS** = the **score**. "9.1 critical" — how severe it is.
-
-If the question asks about a *score*, the answer is CVSS. If it asks about an *identifier*, the answer is CVE. Read what's being asked.
+**Exam triggers:** "automate CIS benchmark compliance" → **SCAP**; "share IOCs between organizations/ISACs" → **STIX/TAXII**. IDs and metrics: Section 21.
 
 ---
 
-## 8. CWPP and CSPM — "Bodyguard vs Auditor"
+## 8. CWPP and CSPM - "Bodyguard vs Auditor"
 
-**CSPM (Cloud Security Posture Management)** = the **auditor** with a clipboard. "This S3 bucket is public — violation. This security group allows 0.0.0.0/0 on SSH — violation." Checks *how your cloud infrastructure is configured*.
+**CSPM (Cloud Security Posture Management)** is the **auditor** checking cloud configuration: public buckets, overbroad IAM, open security groups, disabled logging, missing encryption, drift. "Is our cloud configured safely?"
 
-**CWPP (Cloud Workload Protection Platform)** = the **bodyguard** next to your containers and VMs. "Something tried to escape this container — blocked. This process inside the pod is abnormal — alert." Protects *what's actually running*.
+**CWPP (Cloud Workload Protection Platform)** is the **bodyguard** inside workloads: runtime and vulnerability protection for VMs, containers, and serverless. It catches malicious processes, container escapes, abnormal behavior, and image weaknesses. "Is anything malicious running?"
 
-CSPM never looks inside a container. CWPP doesn't care about your S3 bucket policies.
-
-**CWPP is EDR for cloud workloads.** That single sentence locks it in.
+**CWPP is EDR for cloud workloads.** CSPM checks configuration; CWPP protects runtime. V8 also lists CSPM as a 4.3 identification method. **Trigger:** public bucket/overprivileged role/logging off → **CSPM**; container escape/runtime alert/serverless protection → **CWPP**.
 
 ---
 
-## 9. ICS/SCADA — "The Factory Floor"
+## 9. ICS/SCADA - "The Factory Floor"
 
-**ICS (Industrial Control Systems)** = umbrella term for systems controlling physical processes — manufacturing, power plants, water treatment, oil refineries.
+- **ICS:** umbrella term for systems controlling physical processes.
+- **SCADA:** supervisory control and telemetry across dispersed sites (pipelines, grids, water). "SCADA = spread-out supervision."
+- **DCS:** process control at one site; **PLC/RTU:** field controllers; **HMI:** operator panel; **historian:** process archive.
 
-**SCADA (Supervisory Control and Data Acquisition)** = a type of ICS for monitoring/controlling geographically dispersed systems — pipelines, electrical grids, water distribution. The remote monitoring layer.
+**Challenge:** prioritize **availability, integrity, safety** (AIC, not CIA first); long-lived/unsupported systems, RTOS/legacy OS, plaintext protocols, patching downtime/physical risk, endpoint agents may be impossible.
 
-### The Security Challenge
+**Protect:** segmentation and industrial DMZ/conduits; allowlisting; passive **NIDS**; compensating controls; physical security; vendor-approved patches in maintenance windows; one-way **data diode** for outbound telemetry.
 
-- Run on proprietary **RTOS (Real-Time Operating Systems)**
-- Can't be patched easily (downtime = physical danger)
-- Can't install endpoint agents
-- Designed for *availability*, not security
-
-### Exam Answer for "How do you protect ICS/SCADA?"
-
-**NIDS (Network Intrusion Detection System)** — monitor the network because you can't touch the devices. Also: network segmentation, air gapping, compensating controls.
+**Triggers:** multi-site telemetry → **SCADA**; single-site process control → **DCS**; unpatchable PLC → **NIDS/segmentation/compensating controls**; unidirectional gateway → **data diode**.
 
 ---
 
-## 10. SCIM — "The Account Lifecycle Manager"
+## 10. SCIM - "The Account Lifecycle Manager"
 
-**SCIM (System for Cross-domain Identity Management)** automatically syncs user accounts between your identity provider (Active Directory) and all your SaaS apps.
+**SCIM (System for Cross-domain Identity Management)** is a REST/JSON standard for automated provisioning, updating, group push, and deprovisioning between an IdP (Okta, Microsoft Entra ID) and SaaS apps.
 
-### The Problem It Solves
-
-Employee leaves. IT disables their AD account. But they still have active accounts in Salesforce, Slack, GitHub, AWS — **orphaned accounts**. SCIM automatically deprovisions those.
-
-### SCIM vs SAML
+**Problem:** a leaver's directory account is disabled, but accounts in Salesforce, Slack, GitHub, and AWS stay active as **orphaned accounts**. SCIM closes them automatically.
 
 | Protocol | Purpose |
-|----------|---------|
-| **SAML** | Authentication — "prove who you are" |
-| **SCIM** | Provisioning — "create/disable the account itself" |
+|---|---|
+| **SAML** | Authentication: "prove who you are." |
+| **SCIM** | Provisioning: "create, update, disable, or delete the account." |
 
-SAML stops you from logging in. SCIM removes the account entirely.
-
-### Exam trigger: **"orphaned accounts"** or **"offboarded but still has SaaS access"** = SCIM.
+SAML logs you in; SCIM controls whether the account exists. **Trigger:** "orphaned accounts," "automated SaaS onboarding/offboarding," "sync users/groups from IdP" → **SCIM**.
 
 ---
 
 ## 11. OCSP and the Revocation Family
 
-When a certificate is compromised, it must be revoked. Four ways to check revocation:
+| Method | Analogy | How it works |
+|---|---|---|
+| **CRL** | Phone book | CA periodically publishes a signed list of revoked serial numbers; large, can be stale. |
+| **OCSP** | Calling 411 | Client asks the CA responder about one certificate in real time; latency, privacy cost. |
+| **OCSP stapling** | Server does homework | Server staples a cached signed OCSP response into the TLS handshake; faster, more private. |
+| **Certificate pinning** | Hard-coded trust | App accepts only a specific cert/public key/hash for a host; blocks rogue-CA MitM, breaks on cert rotation. Not revocation. |
 
-| Method | Analogy | How It Works |
-|--------|---------|-------------|
-| **CRL** | The phonebook | CA publishes a big list of revoked cert serial numbers. Client downloads the whole thing periodically. Gets huge, goes stale. |
-| **OCSP** | Calling 411 | Client asks the CA about one specific cert in real-time. Adds latency, CA sees your browsing. |
-| **OCSP Stapling** | Server does the homework | Server pre-fetches the OCSP response and includes it in the TLS handshake. No latency, no privacy leak. |
-| **Certificate Pinning** | Different concept | Hardcodes which cert/key an app will accept for a domain. Prevents MitM with rogue certs. Not about revocation. |
-
-### Decision Tree
-
-| You see... | Pick... |
-|-----------|---------|
-| "Downloads a list of revoked certs" | **CRL** |
-| "Real-time check for one cert, client contacts CA" | **OCSP** |
-| "Server includes revocation proof in TLS handshake," "eliminate latency" | **OCSP stapling** |
-| "App only trusts this specific cert/key" | **Certificate pinning** |
+**Triggers:** "downloads a revoked list" → **CRL**; "real-time check for one cert" → **OCSP**; "server includes revocation proof in TLS handshake" → **OCSP stapling**; "app trusts only this key/cert" → **certificate pinning**.
 
 ---
 
-## 12. Bonus: Remaining Persistent Gaps (from S12)
-
-### Pass the Ticket vs Pass the Hash
-
-The tool (Mimikatz) extracts BOTH. The **artifact** determines the attack:
+## 12. Pass-the-Ticket/Hash and ATT&CK vs Diamond
 
 | Artifact | Attack | Protocol |
-|----------|--------|----------|
-| Kerberos TGT (ticket) | **Pass the ticket** | Kerberos |
-| NTLM hash | **Pass the hash** | NTLM |
+|---|---|---|
+| Kerberos TGT or service ticket | **Pass the ticket** | Kerberos |
+| NTLM password hash | **Pass the hash** | NTLM |
 
-"Kerberos" or "TGT" or "ticket" in the question → Pass the Ticket. "NTLM" or "hash" → Pass the Hash.
+The tool (e.g., Mimikatz) can extract both; the **artifact** decides. "Kerberos/TGT/service ticket" → **pass the ticket**; "NTLM hash" → **pass the hash**.
 
-### ATT&CK vs Diamond Model
+| Framework | Purpose | Trigger |
+|---|---|---|
+| **MITRE ATT&CK** | Knowledge base of adversary tactics, techniques, procedures | "T-numbers," "compare techniques," "matrix" |
+| **Diamond Model** | Relates four features: adversary, infrastructure, capability, victim | "relationships," "pivot," "shared infrastructure" |
+| **Cyber Kill Chain** | Seven sequential attack stages, reconnaissance → actions on objectives | "which phase/stage?" |
 
-| Framework | Purpose | Key Words |
-|-----------|---------|-----------|
-| **MITRE ATT&CK** | Knowledge base of techniques. Compare techniques between groups. | "knowledge base," "compare techniques," "T-numbers," "matrix" |
-| **Diamond Model** | Link elements of an intrusion by relationships. | "adversary-victim-infrastructure-capability," "pivot between elements," "shared infrastructure" |
+ATT&CK = techniques; Diamond = relationships; Kill Chain = phase.
 
-### Adaptive Auth vs Conditional Access vs Zero Trust
+---
 
-| Concept | What It Is | Scope |
-|---------|-----------|-------|
-| **Zero trust** | Architecture philosophy | "Never trust, always verify" — the big picture |
-| **Adaptive auth** | Mechanism that dynamically adjusts auth requirements based on real-time risk | "Same user, different context → different experience" |
-| **Conditional access** | Admin-configured IF/THEN policy rules | Specific product-level implementation (e.g., Azure AD) |
+## 13. Adaptive Auth vs Conditional Access vs Zero Trust
 
-If the question describes *automatic, real-time risk adjustment* → adaptive auth. If it describes the *philosophy* → zero trust.
+| Concept | What it is | Trigger |
+|---|---|---|
+| **Zero trust** | Architecture philosophy: never trust, always verify; assume breach; least privilege; continuous verification | "strategy," "architecture," "no implicit trust" |
+| **Conditional access** | Admin-defined IF/THEN rules using user/group, app, device compliance, location, risk | "policy requires MFA for finance on unmanaged devices" |
+| **Adaptive authentication** | Risk-based mechanism that adjusts authentication in real time (step-up MFA, block, allow) from context/behavior | "same user, different risk context, different login experience" |
+
+Philosophy → **zero trust**; admin-written IF/THEN rules → **conditional access**; automatic risk adjustment → **adaptive authentication** (often implemented with conditional-access policies). Azure AD is now **Microsoft Entra ID**.
+
+---
+
+## 14. AI Threats (2.6) - "Poison the Recipe, Hijack the Order"
+
+| Term | Trigger | Distinction / control |
+|---|---|---|
+| **Poisoning** | False training/RAG data ("malware is benign") | Corrupts learning; validate provenance, restrict writes, retrain/rollback. |
+| **Model manipulation** | Tampered weights, backdoored fine-tune, trigger | Broad model/training/input tampering; verify supply chain, test. |
+| **Prompt injection** | Hidden text in email/page/tool says "ignore rules" | Runtime instruction hijack; external content is data, least privilege. |
+| **Jailbreaking** | Role-play or encoding bypasses safety rules | User-driven guardrail bypass; red-team, output filters. |
+| **Evasion** | Packed malware/adversarial image fools detector | Input changed, model unchanged; adversarial testing, layers. |
+| **Hallucination** | Confident fake CVE, command, or rule | Plausible, not malicious; verify, require human approval. |
+| **Bias** | Model unfairly disadvantages a group | Skewed data/design; representative data, fairness tests. |
+| **Explainability** | Why did the model deny the loan? | Tracing reasons is a governance need; docs, explainability tools. |
+| **Data loss** | Code/PII/contract pasted into public chatbot | Leak; DLP, approved enterprise AI, no-training terms. |
+| **Privacy** | Personal data trained without consent; prompts with PII | DPIA, lawful basis, retention limits, de-identification. |
+| **Session hijacking** | Stolen cookie/token replays assistant session | Session compromise, not model flaw; short sessions, MFA, revoke. |
+| **Code execution** | Injected agent with shell/plugin runs commands | Excessive agency; sandbox, least privilege, approval gates. |
+| **Ethics** | Surveillance, deepfakes, opaque decisions | Governance, transparency, consent, accountability. |
+
+**Triggers:** fabricated answer → **hallucination**; hidden doc instructions → **indirect prompt injection**; safety bypass → **jailbreaking**; altered input fools detector → **evasion**.
+
+---
+
+## 15. AI in Security Operations (4.6)
+
+| Capability | What it does | SOC example | Guardrail |
+|---|---|---|---|
+| **Chatbot** | Conversational Q&A; no autonomous actions | "Summarize this alert" | Verify; no sensitive prompts; injection/hallucination risk. |
+| **Agentic AI** | Plans and executes multi-step actions via tools/APIs | Enrich alert → open ticket → isolate host | Scoped permissions, approval gates/HITL, logs, kill switch. |
+| **Predictive analysis** | Forecasts likelihood/trends from historical data | Rank likely true-positive alerts; predict failures | Validate, monitor bias/drift; score is not certainty. |
+| **AI-augmented baselines** | Learns dynamic "normal" for users/devices/entities | Flag unusual login without a fixed threshold | Trusted telemetry, tuning, analyst review; slow drift poisons it. |
+
+**Not synonyms:** **Automation** = one IF/THEN task; **Orchestration** = workflow across tools; **SOAR** = playbook/orchestration platform; **XDR** = cross-layer detection/response platform (both may embed AI). **AI** is the learned/probabilistic component.
+
+**Outcomes/risks:** less toil, consistent baselines, faster triage, uptime, proactivity; yet hallucination, prompt injection via logs/tool output, overprivileged agents, faulty logic, cascading failures, leakage. Guardrails: least privilege, human approval/monitoring by risk, dry runs, staged rollout, logging, rollback, kill switch. Automating a broken process fails faster.
+
+---
+
+## 16. Phishing, Lures, and Modern Vectors (2.3, 2.5)
+
+| Term | Channel / target | Trigger |
+|---|---|---|
+| **Phishing** | Mass email/message | Fake login, invoice, or attachment. |
+| **Spear phishing** | Specific person/team, researched | Names your project, manager, or supplier. |
+| **Whaling** | Executive/high-value target | CEO/CFO wire; often BEC. |
+| **Vishing** | Voice call/voicemail | Caller-ID spoof, "read me the code." |
+| **Smishing** | SMS text | Short link, delivery/bank alert. |
+| **Quishing** | QR code | Hidden URL; bypasses text URL filters. |
+| **Deepfake/impersonation** | Cloned voice/video, fake persona | Verify urgent wire out of band; liveness, payment controls. |
+
+| Trigger | Term | Rule |
+|---|---|---|
+| Carrier chat with typing/read receipts, rich media, branded sender | **RCS** | SMS upgrade; E2EE not guaranteed; still smishing. |
+| "Paste command into Run/Terminal to prove you are human" | **Fake CAPTCHA lure** | Tricks user into malware; never paste; app control. |
+| Extension reads pages, injects ads, steals cookies | **Malicious extension** | Vetted/allowlisted extensions only. |
+| Stolen cookie/token replayed without MFA prompt | **Session hijacking** | HttpOnly/Secure/SameSite, short life, revoke, token binding. |
+| Found USB; emulates keyboard/NIC | **Malicious USB/BadUSB** | Disable ports/autorun, device control, sheep dip. |
+| Only signed built-ins (PowerShell, certutil, WMI), no dropper | **Living-off-the-land (LotL)** | Command-line logging, EDR behavior, app control, least privilege. |
+| Macro, RTF, PDF, SVG | **Attachment/embedded content** | Disable macros, sandbox/convert, patch viewers. |
+| Link/file in Teams, Slack, or IM | **Collaboration/IM vector** | Verify sender, MFA, scanning, limit integrations. |
+
+---
+
+## 17. SSE vs SASE vs CASB vs SWG vs ZTNA
+
+**Formula:** **SASE = SSE + SD-WAN/WAN edge** (routing, optimization, threat prevention). **SSE = ZTNA + SWG + CASB** (+ FWaaS/DLP).
+
+| Need | Pick | Role / boundary |
+|---|---|---|
+| Inspect/filter outbound web; malicious URLs, web DLP | **SWG** | Cloud secure web gateway/proxy; not SaaS discovery or VPN replacement |
+| Discover/control SaaS; shadow IT, cloud DLP | **CASB** | Visibility/policy for cloud apps; not WAN or web-only filter |
+| Replace VPN with per-app access to internal apps by identity/posture/context | **ZTNA** | Per-request private access; not web filter or broad LAN access |
+| Cloud security stack for web/cloud/private apps, no WAN routing | **SSE** | ZTNA + SWG + CASB + FWaaS/DLP; no SD-WAN |
+| One cloud edge converging security with branch WAN | **SASE** | SSE + SD-WAN/WAN optimization; not just SSE or firewall |
+| Branch links, app-aware routing, encrypted WAN, central policy | **SD-WAN** | Software-defined WAN connectivity; networking half of SASE |
+
+**Triggers:** "SASE without WAN" → **SSE**; "SSE + SD-WAN" → **SASE**; "replace VPN for private apps" → **ZTNA**; "SaaS visibility/DLP" → **CASB**; "inspect outbound web" → **SWG**.
+
+---
+
+## 18. Change Management (1.2)
+
+Change management makes changes **authorized, tested, reversible, and documented**.
+
+| Term | Meaning / trigger |
+|---|---|
+| **CAB/approval** | Board approves, defers, or rejects; "who authorizes?" |
+| **Impact analysis** | Effects on users, dependencies, security, compliance; "what could break?" |
+| **Backout plan** | Steps to restore prior state if change fails; "rollback." |
+| **Fail forward** | Fix a failed change with a new corrective change when rollback is impractical. |
+| **Maintenance window** | Agreed low-activity period for downtime/restarts/cutover. |
+| **SOP/runbook** | Written repeatable execution steps. |
+| **Allow list** | Deny by default; permit named items. Hash lists break after patching. |
+| **Deny list** | Allow by default; block named items; easier, misses unknown. |
+
+- **People:** named **owner** is accountable; **stakeholders** affected/interested; **test results** = staging evidence; **restricted activities** (firewall, encryption, disabling controls) need higher approval.
+- **Technical:** service restart vs application restart vs reboot; downtime/dependencies multiply impact. **Legacy apps** are unsupported, undocumented, customized, dependency-heavy: add testing, compensating controls, longer windows, vendor validation.
+- **Documentation/version control:** update diagrams, policies, procedures, config records; version-control code, IaC, scripts, configs, docs for audit trail, approved versions, and reversion.
+
+---
+
+## 19. Identity V8 (4.5, 3.2) - Accounts, Factors, Federation
+
+| Term | Meaning |
+|---|---|
+| **gMSA** | AD-managed multi-server Windows service account; auto-rotated password; no human knows it; non-interactive. |
+| **Ordinary service account** | Regular app account; often shared, hardcoded, manually rotated, overprivileged. Linux/non-AD: vault/workload identity. |
+| **Least privilege** | Minimum rights for task/duration; default deny; JIT elevation. |
+| **Privilege creep** | Rights accumulate via role changes, stale temporary access, nested groups; fix with reviews/expiry/deprovisioning. |
+| **Access review** | Periodic manager/owner recertification; removes excess. Not log monitoring. |
+| **Backup code** | Static single-use recovery codes if MFA device is lost; store offline. |
+| **OTP** | One-time passcode: HOTP (counter) or TOTP (time); app, hardware, email, SMS; phishable/relayable. |
+| **Passkey/passwordless** | FIDO2/WebAuthn origin-bound key pair; phishing-resistant; no shared secret; private key on device (may sync); biometric/PIN only local unlock; passwordless includes weaker email OTP/magic links. |
+| **Identity proofing** | Verify identity before issuing credentials (documents/background checks). |
+
+| Term | Distinction |
+|---|---|
+| **SSO** | One login unlocks many apps; not necessarily cross-org. |
+| **Federation** | Cross-org trust: IdP authenticates; SP accepts signed claims. |
+| **SAML** | XML signed assertions for browser federated SSO/auth; not API auth. |
+| **OAuth** | Delegated API authorization via access tokens/scopes; not authentication; OIDC adds identity. |
+| **LDAP** | Directory query/auth (AD); DN/RDN; not web SSO. |
+| **Conditional access** | Admin IF/THEN rules on user/group, app, device compliance, location, risk; allow/block/require MFA. |
+
+**Triggers:** multi-server service + auto-rotating password → **gMSA**; recertification → **access review**; lost phone → **backup code**; origin-bound, no secret → **passkey**; partner IdP → **federation**; API token/scopes → **OAuth**; directory query → **LDAP**; one login, many apps → **SSO**.
+
+---
+
+## 20. Data Protection V8 (3.3) - Roles, Labels, Methods
+
+| Role | Meaning / trigger |
+|---|---|
+| **Owner** | Accountable executive; sets classification, use, protection. |
+| **Custodian** | IT/ops; implements storage, backups, encryption, access per owner. |
+| **Steward** | Data quality, accuracy, consistency, definitions, metadata. |
+| **Operator** | Daily data entry/processing under procedures. |
+| **Controller** | Sets purpose/means of personal-data processing; lawful basis. |
+| **Processor** | Processes personal data on controller's instructions (cloud, payroll). |
+| **Subprocessor** | Processor's third party; controller authorization + flowed-down terms. |
+
+**Labels:** **Confidentiality labels** (Public, Confidential, Secret, Top Secret) rank disclosure harm; **content-based labels** (Proprietary, Private/personal, Sensitive, Restricted, Critical) describe what the data is and its handling. Use the stem's basis.
+
+| Method | What it does / trigger |
+|---|---|
+| **Masking** | Hide part, keep format/length (`****-1234`); display/test only, not encryption. |
+| **Tokenization** | Replace with token; original in secure vault; reversible via vault; may cut PCI scope. |
+| **Hashing** | One-way digest; integrity/passwords; no key/recovery; salt; not encryption. |
+| **Encryption** | Reversible with key; protects at rest, in transit, in use. |
+| **Data transpose** | Reorder characters/fields; values unchanged; weak obfuscation, not crypto. |
+| **De-identification** | Remove/alter identifiers so data cannot identify a person. |
+| **Obfuscation** | Make data/code hard to understand (encoding, renaming, junk); not encryption. |
+| **Filtering** | Allow/block/remove data by rule; DLP/web filter. |
+
+---
+
+## 21. Vulnerability Metrics and Disclosure (2.1, 4.3)
+
+| Term | What it answers |
+|---|---|
+| **CVE** | ID for one public vulnerability (CVE-2025-12345); no severity. |
+| **CWE** | Weakness class/root cause (CWE-79 XSS, CWE-89 SQLi). |
+| **CVSS** | Severity 0-10: Low 0.1-3.9, Medium 4.0-6.9, High 7.0-8.9, Critical 9.0-10.0; not probability. |
+| **EPSS** | Probability of wild exploitation within 30 days (0-1). |
+| **NVD** | NIST database enriching CVEs with CVSS, CWE, products, fixes. |
+| **SCAP** | NIST content for automated vuln/config/compliance checks. |
+
+**Prioritize by risk:** CVSS + EPSS + exposure + asset criticality + active exploitation + compensating controls. Critical on an isolated lab host may wait; high on an Internet-facing payment server may not.
+
+| Scanner result | Meaning / impact |
+|---|---|
+| **False positive** | Reports a flaw that is not present; wastes effort, alert fatigue. |
+| **False negative** | Misses real flaw; dangerous. Credentialed scans, fresh feeds, multiple engines, manual review. |
+
+- **Responsible disclosure:** private vendor report, time to fix, then publication; policy sets scope/safe harbor/timeline; usually unpaid.
+- **Bug bounty:** scoped program paying for valid findings; coordinated; not a free pentest.
+- **Other identification (4.3):** scanning; **IPAM** (IP/DHCP/DNS inventory, unknown/rogue hosts, conflicts, open ports); **CSPM** (cloud config); **source review/SAST** (injection, auth, secrets, unsafe deps); pentest report review.
+
+---
+
+## 22. Resilience and Recovery (3.4)
+
+| Metric | Meaning / trigger |
+|---|---|
+| **RTO** | Max acceptable offline time before service restored ("How long can we be down?"). |
+| **RPO** | Max acceptable data loss in time ("How old can the backup be?"); drives backup/replication frequency. |
+| **MTTR** | Average actual repair time after failure; lower is better. |
+| **MTBF** | Average operating time between failures; higher is better. |
+| **MTD** | Max tolerable downtime before unacceptable harm; RTO + WRT ≤ MTD. |
+| **WRT** | Post-restore validate, reintegrate, brief users. |
+
+**Sites:** **hot** = equipped/staffed/current data, near-immediate failover, highest cost; **warm** = facility ready, data/config must be loaded, hours-days, medium cost; **cold** = space/power/cooling only, hardware/data brought in, days-weeks, lowest cost.
+
+**Plans:** **BC** = whole organization keeps critical business functions running; **DR** = IT subset restoring systems/apps/data; **COOP** = essential functions/agency continuity, narrower/immediate, drills; **BIA** = finds critical functions, sets RTO/RPO/MTD.
+
+| Backup | Copies / restore / trade-off |
+|---|---|
+| **Full** | All data; restore last full; simplest restore, slowest/largest backup. |
+| **Differential** | Changes since last full; restore full + latest differential; grows until next full. |
+| **Incremental** | Changes since last backup; restore full + all incrementals; fastest backup, slowest restore. |
+| **Synthetic full** | Server merges last full + incrementals into new full; no production re-read. |
+
+**Rules:** **3-2-1** = 3 copies, 2 media, 1 off-site; **3-2-1-1-0** adds 1 offline/immutable and 0 unverified errors. **Immutable** backups (WORM, object lock) resist ransomware/deletion. Test restores; snapshots/RAID are not backups. **Triggers:** data loss → **RPO**; downtime → **RTO**; outage ceiling → **MTD**; data not current → **warm**; restores IT → **DR**; keeps business running → **BC**.
+
+---
+
+## 23. Segmentation, Cloud Models, and Failure Modes
+
+| Type / control | How it works / trade-off |
+|---|---|
+| **Logical segmentation** | VLANs, subnets, ACLs, firewalls, security groups, microsegmentation, SDN policy; flexible, but misconfig/shared hardware can bypass. |
+| **Physical segmentation** | Separate switches, cabling, racks, networks; strongest isolation, costlier/harder. |
+| **Air-gapped** | No wired/wireless link to other networks/Internet; blocks remote attacks, but USB/supply-chain/insider risk; updates via scanned media. |
+| **Data diode** | One-way hardware gateway (e.g., OT telemetry out); blocks inbound path, cannot fix false data from compromised source. |
+
+**Cloud models:** public = shared CSP; private = dedicated; hybrid = mix; **community** = shared by common-mission/policy/compliance organizations (shared cost/control); **multicloud** = several CSPs (resilience, less lock-in, more complexity); **microservices** = small independent API services (API sprawl, service identity, secrets, lateral movement); **serverless/FaaS** = event-triggered functions, provider patches servers, customer secures code/IAM/secrets/event permissions/data (overprivileged functions, event injection); **IaC** = versioned templates/code (Terraform, CloudFormation, YAML/HCL), mistakes repeat at scale (scan, review, protect state, no hardcoded secrets/wildcard roles).
+
+**Placement:** edge firewall at Internet boundary; **screened subnet/DMZ** between outer/inner firewalls; **WAF** before web servers; IDS/IPS behind border or at critical segments; load balancer before server farm; jump host in hardened management zone; HIDS/HIPS on endpoints. Passive IDS loses visibility, not traffic.
+
+**Failure modes:** **fail-open** = failure lets traffic continue (availability kept, security bypassed); **fail-closed** = failure blocks traffic (security kept, outage). Boundary firewalls/IPS usually fail closed; availability/safety-critical paths may fail open with compensating monitoring.
+
+**Triggers:** VLAN/security group → **logical**; separate cabling/air gap → **physical**; unidirectional OT telemetry → **data diode**; several CSPs → **multicloud**; common-policy shared cloud → **community**; event-driven functions → **serverless**; independent APIs → **microservices**; versioned templates → **IaC**.
