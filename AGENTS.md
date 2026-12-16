@@ -88,13 +88,13 @@ For a longer plan, use the four-week or eight-week plan in the companion notes r
 
 <!-- AUTO-POPULATED by onboarding flow. Do not edit manually except to correct or reset the profile. -->
 
-- **Years of IT experience**: _not yet collected_
-- **Primary role**: _not yet collected_
-- **Hands-on security experience**: _not yet collected_
-- **Prior Security+ attempts**: _not yet collected_
-- **Timeline pressure**: _not yet collected_
-- **Predicted strengths**: _not yet collected_
-- **Predicted weaknesses**: _not yet collected_
+- **Years of IT experience**: 1–2 years
+- **Primary role**: Security (SOC/GRC/Pentest)
+- **Hands-on security experience**: Yes
+- **Prior Security+ attempts**: Studied before, didn't sit the exam
+- **Timeline pressure**: Less than 2 weeks
+- **Predicted strengths**: Domain 1, Domain 2, Domain 4 (hypotheses to verify with baseline; D2 and D4 are the heaviest domains)
+- **Predicted weaknesses**: Domain 3 (Security Architecture) and Domain 5 (Program Management/Oversight); AI details (2.6, 4.6), change-management details (1.2), cryptography (1.3), and third-party/audit details (5.3, 5.5) are unproven until baseline
 
 ## Onboarding Flow
 
@@ -193,9 +193,9 @@ Even after the baseline, never study a single domain in isolation for a whole se
 
 ## Current Phase
 
-**Phase:** Not started — awaiting onboarding
-**Status:** Profile not yet collected
-**Next action:** Run onboarding flow when the user starts a session
+**Phase:** Baseline evaluation — in progress
+**Status:** Profile collected; baseline question 1 of 25
+**Next action:** Ask baseline questions one at a time, confidence check after each answer, then update `progress.md`
 
 ## Global Rule: Always Expand Acronyms
 
