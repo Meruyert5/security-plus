@@ -46,6 +46,17 @@
 **Revised confidence totals**: 45 questions: 20 knew cold, 20 reasoned it out, 4 educated guesses, 1 lucky guess, 0 unrecorded.
 **Next session**: Recheck 4.2 SSD sanitization/disposal, then run a mixed scenario drill across all domains; move to a timed practice set next.
 
+## 2026-12-18: Mixed Maintenance Drill (Session 3)
+
+**Duration**: ~20m
+**Phase**: Mixed maintenance drill
+**Domains covered**: D1, D2, D3, D4, D5 (2 questions each)
+**Questions asked**: 10 (10 correct / 10 total)
+**Confidence summary**: 8 knew cold / 2 reasoned it out / 0 educated / 0 lucky (one confidence prompt came back unanswered and is counted as knew cold per user clarification)
+**Key improvements**: 4.2 SSD sanitization verified cold (secure erase and document); ownership (1.2), data poisoning (2.6), RTO/RPO (3.4), risk avoidance (5.2), OCSP vs CRL (1.3), automation guardrails (4.6), data processor (3.3), benchmarking (5.5), and log manipulation (2.5) all correct
+**Persistent gaps**: None — all 27 objectives are Strong and no confidence flag remains open
+**Next session**: Timed practice set in exam proportions (up to 90 questions, 90 minutes), then review misses and confidence; keep mixed maintenance rotation on 4.4 monitoring breadth, 4.6 AI/automation, 1.2 change management, 2.6 AI threats, 3.2/3.3 architecture/data, 5.2/5.3 formulas/agreements, and 5.5 audits.
+
 <!--
 Template for new entries:
 

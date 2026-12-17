@@ -193,9 +193,9 @@ Even after the baseline, never study a single domain in isolation for a whole se
 
 ## Current Phase
 
-**Phase:** All 27 objectives assessed and Strong — maintenance/mixed review
-**Status:** Baseline 25/25; Drill Session 1 9/10; Drill Session 2 10/10 (44/45 overall, 97.8%). User confirmed every unrecorded confidence prompt was “knew it cold” (button timing); 2.5 is now Strong. All 27 objectives are rated Strong.
-**Next action:** Next session: recheck the 4.2 SSD sanitization/disposal detail, then run a mixed scenario drill across all domains and move to a timed practice set
+**Phase:** Mixed maintenance complete — ready for a timed practice exam
+**Status:** Baseline 25/25; Drill Session 1 9/10; Drill Session 2 10/10; Mixed Drill 10/10 (54/55 overall, 98.2%). All 27 objectives are Strong and no confidence flags remain open.
+**Next action:** Run a timed practice set in exam proportions (up to 90 questions, 90 minutes), review misses and confidence, then update progress; keep mixing maintenance targets
 
 ## Global Rule: Always Expand Acronyms
 
