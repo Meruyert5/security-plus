@@ -24,6 +24,17 @@
 **Persistent gaps**: 4.4 TAP vs SPAN miss (corrected later in session); 4.2 SSD sanitization/disposal was an educated guess; 3.2 ZTNA and 3.3 tokenization still need verification; 5.6 remains unassessed
 **Next session**: Start with 4.4 (TAP vs SPAN, then logs/protocols/alert tuning/agents vs agentless), then 4.2; verify 3.2 ZTNA and 3.3 tokenization; assess 5.6; mix 2.5 confidence check.
 
+## 2026-12-18: Targeted Drilling — Session 2 (All Objectives Assessed)
+
+**Duration**: ~20m
+**Phase**: Drilling
+**Domains covered**: D2, D3, D4, D5
+**Questions asked**: 10 (10 correct / 10 total)
+**Confidence summary**: 2 knew cold / 6 reasoned it out / 2 not recorded
+**Key improvements**: 4.4 moved to Strong (TAP vs SPAN verified cold; SNMP trap, alert tuning, agentless collection correct — cumulative 6/7 with earlier miss corrected); 3.2 moved to Strong (ZTNA verified reasoned); 3.3 moved to Strong (tokenization verified reasoned); 4.2 moved to Strong (assignment/accounting and asset tracking reasoned); 5.6 assessed Strong (corrective training)
+**Persistent gaps**: 2.5 is 2/2 correct but confidence has not been recorded; 4.2 SSD sanitization/disposal detail from Session 1 was an educated guess and should be rechecked once in mixed review
+**Next session**: 2.5 confidence check first, then 4.2 SSD sanitization quick recheck, then mixed scenario drill across all domains and a timed practice set.
+
 <!--
 Template for new entries:
 

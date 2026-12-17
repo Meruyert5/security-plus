@@ -193,9 +193,9 @@ Even after the baseline, never study a single domain in isolation for a whole se
 
 ## Current Phase
 
-**Phase:** Targeted drilling — session 1 complete
-**Status:** Baseline 25/25; Drill Session 1 9/10 (34/35 overall); 26 of 27 objectives assessed; 4.6 and 2.3 now Strong; 4.4 and 4.2 Moderate; 5.6 still unassessed
-**Next action:** Start next session with 4.4 (TAP vs SPAN, then logs/protocols/alert tuning/agents vs agentless), then 4.2; verify 3.2 ZTNA and 3.3 tokenization; assess 5.6; mix 2.5 confidence check
+**Phase:** Targeted drilling — session 2 complete; all 27 objectives assessed
+**Status:** Baseline 25/25; Drill Session 1 9/10; Drill Session 2 10/10 (44/45 overall, 97.8%); all objectives Strong except 2.5 (Moderate — 2/2 correct, confidence not recorded)
+**Next action:** Next session: ask 1–2 indicator questions on 2.5 and require a confidence rating; recheck 4.2 SSD sanitization/disposal once; then run a mixed scenario drill across all domains and move to a timed practice set
 
 ## Global Rule: Always Expand Acronyms
 
