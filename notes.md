@@ -8,11 +8,19 @@ Running notes from study sessions. Grows over time. Review before the exam.
 
 _Notes added here after each wrong answer during quizzing. Include the objective, what you chose, why it was wrong, and the correct idea._
 
+- **2026-12-17 baseline:** No incorrect answers (25/25). Three correct answers were educated guesses and are logged under Decision Rules for revisit: 3.2 screened subnet, 3.2 ZTNA, and 3.3 tokenization.
+
 ---
 
 ## Decision Rules
 
 _Distinguishing patterns for commonly confused concepts. Added when a wrong answer reveals a useful heuristic._
+
+### 2026-12-17 — Baseline confidence flags
+
+- **Screened subnet (3.2):** Public-facing servers placed in their own subnet between an outer firewall (allows required internet traffic in) and an inner firewall (blocks most traffic toward the internal network). This is the modern term for a DMZ (Demilitarized Zone). If the question describes one subnet sandwiched between two firewalls with public servers in it, pick **screened subnet**.
+- **ZTNA (Zero Trust Network Access) (3.2):** Per-application, per-request access to internal apps based on user identity and device health, without placing the user on the corporate network. Trigger words: "only the app they need," "per request," "identity and device posture," "not by VPN." A traditional VPN places the user on the network; a CASB (Cloud Access Security Broker) governs cloud-app use; ZTNA brokers access to private apps.
+- **Tokenization (3.3):** Replaces sensitive data with a random token and stores the mapping in a separate token vault; reversible only through the vault. Triggers: "random value," "lookup table," "format-preserving," "can map back through a protected vault." Hashing is one-way; salting adds a random value before hashing a password; masking hides part of a value but is not a vault-based token system.
 
 ---
 
@@ -25,6 +33,10 @@ _Memorable phrases, acronyms-within-acronyms, and other recall helpers._
 ## Exam Traps
 
 _Patterns where real-world experience leads to the wrong exam answer. The exam often takes a strict, policy-based, or legalistic view._
+
+- **CVSS (Common Vulnerability Scoring System) base score is technical severity, not complete organizational risk.** A 9.8 on an isolated lab system with no sensitive data is still high severity, but contextual risk is lower than the same score on an exposed, regulated production host. Do not say "ignore it," and do not assume the CVSS number alone sets patch order.
+- **All five domains were correct at baseline, but 5 objectives were not sampled.** Unassessed is not the same as strong. Keep mixing.
+- **Correct answers with "Educated guess" are fragile knowledge.** Revisit 3.2 and 3.3 before calling them strong.
 
 ---
 

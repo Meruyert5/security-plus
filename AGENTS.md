@@ -193,9 +193,9 @@ Even after the baseline, never study a single domain in isolation for a whole se
 
 ## Current Phase
 
-**Phase:** Baseline evaluation — in progress
-**Status:** Profile collected; baseline question 1 of 25
-**Next action:** Ask baseline questions one at a time, confidence check after each answer, then update `progress.md`
+**Phase:** Targeted drilling — baseline complete
+**Status:** Baseline 25/25 correct (12 cold, 9 reasoned, 3 educated guesses, 1 confidence not recorded); 22 of 27 objectives assessed; priority queue populated in `progress.md`
+**Next action:** Start next session with 4.6 (AI/automation in SecOps), then 4.4 and 4.2; mix in 2.3; verify 3.2 and 3.3 confidence gaps; finish with 5.6
 
 ## Global Rule: Always Expand Acronyms
 
