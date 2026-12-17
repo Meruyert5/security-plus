@@ -13,6 +13,17 @@
 **Persistent gaps**: 3.2 (screened subnet and ZTNA were educated guesses), 3.3 (tokenization was an educated guess), 2.5 (confidence not recorded); 2.3, 4.2, 4.4, 4.6, and 5.6 were not sampled
 **Next session**: Targeted drilling — start with 4.6 (AI/automation in SecOps), then 4.4 and 4.2; mix in 2.3; verify 3.2 and 3.3; finish with 5.6.
 
+## 2026-12-18: Targeted Drilling — AI Automation and Mixed Review
+
+**Duration**: ~20m
+**Phase**: Drilling
+**Domains covered**: D2, D3, D4
+**Questions asked**: 10 (9 correct / 10 total)
+**Confidence summary**: 3 knew cold / 5 reasoned it out / 1 educated guess / 1 lucky guess
+**Key improvements**: 4.6 moved to Strong (agentic AI, AI-augmented baselines, desired state management — 3/3); 2.3 moved to Strong; screened subnet (3.2) verified cold; data masking (3.3) verified with reasoning
+**Persistent gaps**: 4.4 TAP vs SPAN miss (corrected later in session); 4.2 SSD sanitization/disposal was an educated guess; 3.2 ZTNA and 3.3 tokenization still need verification; 5.6 remains unassessed
+**Next session**: Start with 4.4 (TAP vs SPAN, then logs/protocols/alert tuning/agents vs agentless), then 4.2; verify 3.2 ZTNA and 3.3 tokenization; assess 5.6; mix 2.5 confidence check.
+
 <!--
 Template for new entries:
 
