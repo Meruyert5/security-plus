@@ -18,6 +18,10 @@ _Notes added here after each wrong answer during quizzing. Include the objective
   - **PBQ 3 (2.5 directory traversal log):** correct — reasoned.
   - **PBQ 4 (4.7 IR order):** correct — reasoned.
   - **PBQ 5 (1.3 ports 443/22/636/465):** correct but **educated guess** — drill default ports once.
+- **2026-12-18 Pre-timed recheck:** 5/7 correct.
+  - **Multi-select port drill (1.3) — WRONG:** selected LDAP — 636/TCP; LDAP is 389/TCP and LDAPS is 636/TCP. Confidence: reasoned. Recheck then answered **LDAPS — 636/TCP** correctly and **knew cold** — corrected.
+  - **AI threat quick check (2.6) — WRONG:** chose model evasion for a role-play prompt bypassing safety rules; correct is **jailbreaking**. Confidence: educated guess. Recheck then answered **model evasion** correctly and reasoned (input perturbation fools a detector, model unchanged). Jailbreaking still needs one fresh check.
+  - Backout plan (1.2), MTBF (3.4), fresh screened-subnet placement PBQ (3.2), and the LDAPS port recheck were all correct and knew cold; model-evasion recheck was correct and reasoned.
 
 ---
 
@@ -55,6 +59,8 @@ _Distinguishing patterns for commonly confused concepts. Added when a wrong answ
 - **Directory traversal (2.5):** `../` sequences in a file parameter attempt to escape the intended web root and read files outside it. `200 OK` responses suggest possible success. Validate and canonicalize requested paths, use allowlists or fixed file identifiers, and run the web service with least privilege. SQL injection uses query syntax, XSS (Cross-Site Scripting) injects browser scripts, and command injection runs operating-system commands.
 - **Secure protocol default ports (1.3) — drill:** HTTPS (Hypertext Transfer Protocol Secure) 443/TCP; SSH (Secure Shell) and SFTP (SSH File Transfer Protocol) 22/TCP; LDAPS (Lightweight Directory Access Protocol over TLS/SSL) 636/TCP; SMTPS (Simple Mail Transfer Protocol Secure) 465/TCP. Compare with HTTP 80, FTP 21, Telnet 23, LDAP 389, SMTP relay 25, SMTP submission 587 (STARTTLS), and DNS 53. HTTPS = 443, SFTP = 22, LDAPS = 636, SMTPS = 465.
 - **Incident response order (4.7):** Detect/validate the alert → contain (isolate) → eradicate (remove malware and close the vector) → recover/restore from clean backup → monitor and capture lessons learned. Do not eradicate before containing, and do not restore before the cause is removed.
+- **Jailbreaking vs model evasion vs prompt injection vs data poisoning (2.6):** **Jailbreaking** = a user prompt or role-play gets the model to bypass its safety guardrails (“pretend you have no restrictions”). **Model evasion** = modifying the input so a detector misclassifies it (adversarial noise on malware or images); the model itself is unchanged. **Prompt injection** = hidden instructions in a user prompt or external content hijack runtime behavior. **Data poisoning** = corrupting training or fine-tuning data/labels. Triggers: "pretend/role-play/no restrictions" = **jailbreaking**; "slightly modified malware fools the ML detector" = **evasion**; "hidden text in a PDF" = **prompt injection**; "false labels during training" = **poisoning**.
+- **Ports after correction (1.3):** LDAPS = 636/TCP; LDAP = 389/TCP; SMTPS = 465/TCP; SMTP submission with STARTTLS = 587/TCP; SFTP = 22/TCP; FTP control = 21/TCP; HTTPS = 443/TCP; HTTP = 80/TCP. The earlier LDAP/LDAPS mix-up was corrected with a cold answer, but keep ports in rotation.
 
 ### 2026-12-18 — Drill Session 2 rules
 
@@ -83,6 +89,7 @@ _Memorable phrases, acronyms-within-acronyms, and other recall helpers._
 - **Guardrails: least privilege, approvals, staging, logging, kill switch.**
 - **Screened subnet = public faces only.** Web server, public DNS server, internet-facing mail relay go there; HR database, domain controller, workstation stay inside.
 - **Ports to burn in: HTTPS 443 · SSH/SFTP 22 · LDAPS 636 · SMTPS 465.** Then recall 587 = submission STARTTLS, 389 = LDAP, 21 = FTP, 25 = SMTP relay.
+- **Jailbreak = talk the model out of its rules. Evasion = disguise the input from the detector.** Poisoning changes the training data; injection hides instructions in content.
 
 ---
 
@@ -93,9 +100,9 @@ _Patterns where real-world experience leads to the wrong exam answer. The exam o
 - **CVSS (Common Vulnerability Scoring System) base score is technical severity, not complete organizational risk.** A 9.8 on an isolated lab system with no sensitive data is still high severity, but contextual risk is lower than the same score on an exposed, regulated production host. Do not say "ignore it," and do not assume the CVSS number alone sets patch order.
 - **SPAN is not a TAP.** A SPAN port is a switch mirroring feature. A TAP is a separate hardware splitter that copies every frame. Do not treat them as interchangeable in monitoring design questions.
 - **Tokenization is not masking.** If the scenario needs a protected lookup table or vault to recover the original value, that is tokenization. If the format is preserved and the original is not needed, that is masking.
-- **Correct answers with "Educated guess" are fragile knowledge.** The latest educated guess is secure protocol port numbers (1.3): 443, 22, 636, 465. Drill those before the exam. All earlier flags (SSD sanitization, ZTNA, tokenization, 2.5) are resolved.
-- **Screened subnet is not a second internal network.** It is a small public-facing buffer between the outer and inner firewalls. Internal HR databases, domain controllers, and workstations never go there. The PBQ placement miss shows this boundary needs one more application check.
-- **Port 587 is not SMTPS 465.** 587 is authenticated client submission with STARTTLS; 465 is implicit TLS SMTPS. 636 is LDAPS; 389 is plain LDAP.
+- **The latest AI confusion is jailbreaking vs model evasion (2.6).** Jailbreaking is a user prompt/role-play that bypasses safety rules; evasion changes an input to fool a detector without changing the model. 2.6 is Moderate (3/4) until jailbreaking is confirmed cold.
+- **Screened-subnet placement was corrected.** The fresh placement PBQ was correct cold. Keep the boundary rule: only public-facing systems go between the firewalls; internal HR databases, domain controllers, and workstations stay inside.
+- **Port 587 is not SMTPS 465.** 587 is authenticated client submission with STARTTLS; 465 is implicit TLS SMTPS. 636 is LDAPS; 389 is plain LDAP. The LDAPS 636 recheck was correct cold; keep ports warm.
 
 ---
 

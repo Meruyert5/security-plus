@@ -193,9 +193,9 @@ Even after the baseline, never study a single domain in isolation for a whole se
 
 ## Current Phase
 
-**Phase:** PBQ quick drill complete — 3.2 and ports need a recheck before timed practice
-**Status:** Baseline 25/25; Drill Session 1 9/10; Drill Session 2 10/10; Mixed Drill 10/10; PBQ Quick Drill 4/5 (58/60 overall, 96.7%). 26 of 27 objectives are Strong; 3.2 is Moderate after the screened-subnet placement miss; 1.3 secure ports were an educated guess.
-**Next action:** Run one fresh screened-subnet placement PBQ for 3.2, drill default secure ports for 1.3, then start the timed practice exam
+**Phase:** Pre-timed recheck complete — 3.2 and 1.3 resolved; 2.6 needs one fresh check before timed practice
+**Status:** Baseline 25/25; Drill S1 9/10; Drill S2 10/10; Mixed 10/10; PBQ 4/5; Recheck 5/7 (63/67 overall, 94.0%). 26 of 27 objectives are Strong; 2.6 is Moderate (3/4) after missing jailbreaking vs model evasion.
+**Next action:** Ask one fresh 2.6 question distinguishing jailbreaking from evasion/prompt injection/poisoning; once confirmed, start the timed practice set (up to 90 questions, 90 minutes), then review misses and confidence
 
 ## Global Rule: Always Expand Acronyms
 

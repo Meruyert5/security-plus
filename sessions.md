@@ -74,6 +74,25 @@
 **Persistent gaps**: 3.2 downgraded to Moderate due to screened-subnet placement PBQ; 1.3 port mapping is a confidence follow-up.
 **Next session**: Recheck 3.2 with a new placement PBQ, drill secure protocol ports, then take the timed practice exam.
 
+## 2026-12-18: Pre-Timed Recheck
+
+**Duration**: ~15m
+**Phase**: Targeted recheck
+**Domains covered**: D1, D2, D3
+**Questions asked**: 7 (5 correct / 7 total)
+**Confidence summary**: 4 knew cold / 2 reasoned it out / 1 educated guess / 0 lucky
+**Results**:
+- Fresh screened-subnet placement PBQ (3.2) — correct, knew cold. 3.2 returns to Strong.
+- Multi-select port drill (1.3) — wrong, reasoned (selected LDAP 636/TCP; LDAP is 389, LDAPS is 636).
+- AI threat quick check (2.6) — wrong, educated guess (chose model evasion for a role-play safety-bypass prompt; correct is jailbreaking).
+- Backout plan (1.2) — correct, knew cold.
+- MTBF (3.4) — correct, knew cold.
+- Port recheck (1.3) — correct, knew cold (LDAPS 636/TCP); port error corrected.
+- AI recheck (2.6) — correct, reasoned (model evasion: input perturbation fools detector, model unchanged).
+**Key improvements**: 3.2 corrected to Strong; port mapping corrected; 1.2 and 3.4 confirmed.
+**Persistent gaps**: 2.6 drops to Moderate (3/4) until jailbreaking vs evasion is confirmed with one fresh check.
+**Next session**: Fresh 2.6 jailbreaking check, then start the timed practice set.
+
 <!--
 Template for new entries:
 

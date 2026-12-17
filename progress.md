@@ -2,12 +2,12 @@
 
 ## Overall Readiness
 
-**Status**: PBQ quick drill complete — 4/5; one application gap to fix before timed practice
-**Estimated score**: 58/60 combined baseline + drills + PBQs (96.7%); full exam score not yet estimated
+**Status**: Pre-timed recheck complete — 3.2 placement and 1.3 ports resolved; 2.6 needs one quick confirmation before or within the timed practice
+**Estimated score**: 63/67 combined baseline + drills + PBQs + recheck (94.0%); full exam score not yet estimated
 **Last updated**: 2026-12-18
-**Trajectory**: Strong overall, but the PBQ-style set exposed a real screened-subnet placement gap in 3.2 (4/5 on placement) and a port-mapping confidence gap in 1.3. Recheck both before the timed practice set.
+**Trajectory**: Screened-subnet placement fixed cold, port mapping fixed cold; 2.6 remains Moderate after missing jailbreaking vs model evasion (3/4), with the model-evasion recheck correct and reasoned.
 
-**Combined confidence across 60 questions**: 29 knew cold, 25 reasoned it out, 5 educated guesses, 1 lucky guess, 0 unrecorded.
+**Combined confidence across 67 questions**: 33 knew cold, 27 reasoned it out, 6 educated guesses, 1 lucky guess, 0 unrecorded.
 
 ## Baseline Summary
 
@@ -62,6 +62,23 @@
 
 **Open after PBQs**: 3.2 downgraded to Moderate due to the placement PBQ miss; 1.3 port mapping is a confidence follow-up. All other objectives remain Strong.
 
+## Pre-Timed Recheck Summary
+
+**Date**: 2026-12-18
+**Questions**: 7
+**Correct**: 5/7
+**Confidence**: 4 knew cold, 2 reasoned it out, 1 educated guess
+**Results**:
+1. Fresh screened-subnet placement PBQ (3.2) — **correct, knew cold** → 3.2 returns to Strong.
+2. Multi-select port drill (1.3) — **wrong, reasoned**: selected LDAP — 636/TCP; LDAP is 389, LDAPS is 636.
+3. Quick AI threat check (2.6) — **wrong, educated guess**: chose model evasion for a role-play safety-bypass prompt; correct was jailbreaking.
+4. Backout plan (1.2) — correct, knew cold.
+5. MTBF (3.4) — correct, knew cold.
+6. Port recheck (1.3) — **correct, knew cold**: LDAPS — 636/TCP.
+7. AI recheck (2.6) — **correct, reasoned**: model evasion (input perturbation fooling a detector, model unchanged).
+
+**Status after recheck**: 3.2 is Strong again; 1.3 port error is corrected; 2.6 drops to Moderate (3/4 across sessions) until jailbreaking vs evasion is checked once more. All other objectives remain Strong.
+
 ---
 
 ## Domain 1: General Security Concepts (16%)
@@ -69,10 +86,10 @@
 | Objective | Score | Last Assessed | Notes |
 | --- | --- | --- | --- |
 | 1.1 Explain security concepts and controls | Strong | 2026-12-18 | Baseline Q12 (reasoned), Q22 (cold); PBQ 2 control-type matching (cold); 3/3 |
-| 1.2 Given a scenario, demonstrate the impact of change management processes on security | Strong | 2026-12-18 | Baseline Q3 fail forward (cold); Mixed Q2 ownership (cold); 2/2 |
-| 1.3 Explain the importance of using appropriate cryptographic solutions | Strong | 2026-12-18 | Baseline Q6 encryption levels (reasoned), Q16 wildcard cert (cold); Mixed Q6 OCSP vs CRL (reasoned); PBQ 5 ports (443/22/636/465, educated guess) — revisit default secure ports; 4/4 correct |
+| 1.2 Given a scenario, demonstrate the impact of change management processes on security | Strong | 2026-12-18 | Baseline Q3 fail forward (cold); Mixed Q2 ownership (cold); Recheck backout plan (cold); 3/3 |
+| 1.3 Explain the importance of using appropriate cryptographic solutions | Strong | 2026-12-18 | Baseline Q6/Q16, Mixed Q6 OCSP, PBQ 5 ports, port recheck LDAPS 636 (cold) correct; multi-select port drill wrong (LDAP 636) but corrected cold; 5/6 |
 
-**Domain score**: 9/9 correct across baseline + drills + PBQs — Strong (revisit port confidence)
+**Domain score**: 11/12 correct across baseline + drills + PBQs + recheck — Strong (port distinction corrected)
 
 ---
 
@@ -85,9 +102,9 @@
 | 2.3 Describe threat vectors and sources | Strong | 2026-12-18 | Drill S1 Q9 (reasoned); browser-based extension and session-token theft |
 | 2.4 Explain types of vulnerabilities and attack surfaces | Strong | 2026-12-17 | Baseline Q8 (cold); TOCTOU race condition |
 | 2.5 Given a scenario, analyze indicators of malicious activity | Strong | 2026-12-18 | Baseline Q11 impossible travel (cold, confirmed); Drill S2 Q10 cryptojacking/excessive resource use (cold, confirmed); Mixed Q10 log manipulation (cold); PBQ 3 directory traversal log analysis (reasoned); 4/4 |
-| 2.6 Summarize threats and vulnerabilities associated with artificial intelligence (AI) usage | Strong | 2026-12-18 | Baseline Q2 indirect prompt injection (reasoned); Mixed Q3 data poisoning (cold); 2/2 |
+| 2.6 Summarize threats and vulnerabilities associated with artificial intelligence (AI) usage | Moderate | 2026-12-18 | Baseline Q2 indirect prompt injection (reasoned), Mixed Q3 data poisoning (cold), recheck model evasion (reasoned) correct; jailbreaking quick check wrong (chose model evasion, educated guess). 3/4 = 75%; recheck jailbreaking vs evasion.
 
-**Domain score**: 10/10 correct across baseline + drills + PBQs — Strong
+**Domain score**: 11/12 correct across baseline + drills + PBQs + recheck — Strong overall; 2.6 Moderate
 
 ---
 
@@ -96,11 +113,11 @@
 | Objective | Score | Last Assessed | Notes |
 | --- | --- | --- | --- |
 | 3.1 Compare and contrast security implications of different architecture models | Strong | 2026-12-17 | Baseline Q9 (cold); serverless and multicloud |
-| 3.2 Given a scenario, manage the security architecture to best protect the infrastructure | Moderate | 2026-12-18 | Direct questions: screened subnet and ZTNA verified; PBQ 1 placement missed — placed internal HR database, domain controller, and workstation in the screened subnet instead of the public web server, public DNS server, and internet-facing mail relay. Re-teach the boundary and recheck with a new placement task. |
+| 3.2 Given a scenario, manage the security architecture to best protect the infrastructure | Strong | 2026-12-18 | Direct questions on screened subnet and ZTNA verified; initial PBQ placement missed, then fresh placement PBQ (reverse proxy, public DNS, SMTP relay, API gateway) correct **cold**. Corrected. |
 | 3.3 Summarize concepts and strategies used to protect data | Strong | 2026-12-18 | Data masking verified reasoned (Drill S1 Q4); tokenization verified reasoned (Drill S2 Q5); data processor vs controller (Mixed Q8, cold); 4/4 |
-| 3.4 Explain the importance of resilience and recovery in security architecture | Strong | 2026-12-18 | Baseline Q4 differential backup restore (reasoned); Mixed Q4 RTO/RPO/MTD (reasoned); 2/2 |
+| 3.4 Explain the importance of resilience and recovery in security architecture | Strong | 2026-12-18 | Baseline Q4 differential backup restore (reasoned); Mixed Q4 RTO/RPO (reasoned); recheck MTBF (cold); 3/3 |
 
-**Domain score**: 11/12 correct across baseline + drills + PBQs — Strong overall, with 3.2 Moderate after the placement PBQ miss
+**Domain score**: 13/14 correct across baseline + drills + PBQs + recheck — Strong
 
 ---
 
@@ -138,21 +155,19 @@
 
 ## Priority Queue
 
-**One active gap:** 3.2 (Security Architecture protection) returned to Moderate because the PBQ-style placement task exposed a real boundary mistake. All other objectives are Strong, with one confidence follow-up on secure port numbers (1.3).
+**One active gap:** 2.6 (AI threats) returned to Moderate after missing jailbreaking vs model evasion. 3.2 is back to Strong, the port mix-up is corrected, and all other objectives are Strong.
 
 | Priority | Objective | Domain Weight | Why | Next Action |
 | ---: | --- | ---: | --- | --- |
-| 1 | 3.2 Screened-subnet placement | 19% | PBQ 1 wrong — placed internal HR database, domain controller, and employee workstation in the screened subnet | Re-teach the public-facing boundary rule and recheck with a fresh placement PBQ before the timed practice exam |
-| 2 | 1.3 Secure protocol port memory | 16% | PBQ 5 correct but an educated guess (443, 22, 636, 465) | Quick port-mapping drill (HTTPS, SFTP, LDAPS, SMTPS, plus 587 submission, 389 LDAP, 21 FTP, 25 SMTP, 22 SSH, 80 HTTP) |
-| 3 | Timed practice exam | All | All 27 objectives assessed; only 3.2 and port confidence remain to verify | After rechecking 3.2 and ports, take a timed practice set in exam proportions (up to 90 questions, 90 minutes) |
+| 1 | 2.6 AI threat distinctions | 24% | 3/4 correct; missed jailbreaking (chose model evasion) on quick check, then identified model evasion correctly on recheck | Fresh short check on jailbreaking vs prompt injection vs poisoning vs evasion before or at the start of the timed practice |
+| 2 | Timed practice exam | All | Ready after the 2.6 check; this is the next major readiness gate | Take a timed practice set in exam proportions (up to 90 questions, 90 minutes); review every miss and confidence rating |
 
 ### Maintenance Plan
 
-1. Recheck 3.2 with a new placement task: only internet-facing systems go in the screened subnet; internal databases, domain controllers, and workstations stay in the protected internal network.
-2. Drill default secure ports once, then mix them into review.
-3. Take a timed practice exam in exam proportions; review every miss and confidence rating.
-4. Keep mixed maintenance targets: 4.4 monitoring breadth (Syslog, NetFlow/IPFIX, SCAP, packet analysis), 4.6 AI and automation guardrails, 1.2 change-management details, 2.6 AI threat distinctions, 3.2/3.3 architecture and data, 5.2/5.3 formulas and agreements, and 5.5 audit types.
-5. Keep targeting AI (2.6, 4.6), change management (1.2), and third-party/audit details (5.3, 5.5) because they are newer or detail-heavy V8 content.
+1. Confirm 2.6 distinctions: **data poisoning** corrupts training data; **prompt injection** hijacks runtime instructions; **jailbreaking** is a user prompt/role-play bypassing safety guardrails; **model evasion** alters inputs to fool a detector while the model is unchanged.
+2. Start the timed practice set; track misses by objective and confidence.
+3. Keep ports warm: HTTPS 443, SSH/SFTP 22, LDAPS 636, SMTPS 465, SMTP submission 587, LDAP 389, HTTP 80, FTP 21, SMTP relay 25.
+4. Keep mixed maintenance targets: 4.4 monitoring breadth (Syslog, NetFlow/IPFIX, SCAP, packet analysis), 4.6 AI and automation guardrails, 1.2 change-management details, 3.2/3.3 architecture/data, 5.2/5.3 formulas and agreements, and 5.5 audit types.
 
 ---
 
@@ -209,3 +224,8 @@
 | 2026-12-18 | 1.1 | Strong | Strong | PBQ 2 control-type matching correct/cold; 3/3 overall |
 | 2026-12-18 | 2.5 | Strong | Strong | PBQ 3 directory traversal log analysis correct/reasoned; 4/4 overall |
 | 2026-12-18 | 4.7 | Strong | Strong | PBQ 4 incident response ordering correct/reasoned; 2/2 overall |
+| 2026-12-18 | 3.2 | Moderate | Strong | Fresh placement PBQ (reverse proxy, public DNS, SMTP relay, API gateway) correct/cold; earlier miss corrected |
+| 2026-12-18 | 1.3 | Strong | Strong | Multi-select port drill wrong (selected LDAP 636), then LDAPS 636 recheck correct/cold; error corrected, 5/6 overall |
+| 2026-12-18 | 2.6 | Strong | Moderate | Jailbreaking quick check wrong (chose model evasion, educated guess); model evasion recheck correct/reasoned; 3/4 = 75% |
+| 2026-12-18 | 1.2 | Strong | Strong | Backout plan quick check correct/cold; 3/3 overall |
+| 2026-12-18 | 3.4 | Strong | Strong | MTBF quick check correct/cold; 3/3 overall |
