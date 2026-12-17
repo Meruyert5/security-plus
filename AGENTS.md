@@ -193,9 +193,9 @@ Even after the baseline, never study a single domain in isolation for a whole se
 
 ## Current Phase
 
-**Phase:** Mixed maintenance complete — ready for a timed practice exam
-**Status:** Baseline 25/25; Drill Session 1 9/10; Drill Session 2 10/10; Mixed Drill 10/10 (54/55 overall, 98.2%). All 27 objectives are Strong and no confidence flags remain open.
-**Next action:** Run a timed practice set in exam proportions (up to 90 questions, 90 minutes), review misses and confidence, then update progress; keep mixing maintenance targets
+**Phase:** PBQ quick drill complete — 3.2 and ports need a recheck before timed practice
+**Status:** Baseline 25/25; Drill Session 1 9/10; Drill Session 2 10/10; Mixed Drill 10/10; PBQ Quick Drill 4/5 (58/60 overall, 96.7%). 26 of 27 objectives are Strong; 3.2 is Moderate after the screened-subnet placement miss; 1.3 secure ports were an educated guess.
+**Next action:** Run one fresh screened-subnet placement PBQ for 3.2, drill default secure ports for 1.3, then start the timed practice exam
 
 ## Global Rule: Always Expand Acronyms
 

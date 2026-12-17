@@ -57,6 +57,23 @@
 **Persistent gaps**: None — all 27 objectives are Strong and no confidence flag remains open
 **Next session**: Timed practice set in exam proportions (up to 90 questions, 90 minutes), then review misses and confidence; keep mixed maintenance rotation on 4.4 monitoring breadth, 4.6 AI/automation, 1.2 change management, 2.6 AI threats, 3.2/3.3 architecture/data, 5.2/5.3 formulas/agreements, and 5.5 audits.
 
+## 2026-12-18: PBQ Quick Drill
+
+**Duration**: ~15m
+**Phase**: PBQ-style quick drill
+**Domains covered**: D1, D2, D3, D4, D5
+**Questions asked**: 5 PBQ-style tasks
+**Correct**: 4/5
+**Confidence summary**: 1 knew cold / 3 reasoned it out / 1 educated guess / 0 lucky
+**Results**:
+- PBQ 1 screened-subnet placement (3.2) — WRONG (picked Internal HR database, Domain controller, Employee workstation; correct is Public web server, Public DNS server, Internet-facing mail relay); reasoned.
+- PBQ 2 control-type matching (1.1) — correct, knew cold.
+- PBQ 3 directory traversal log analysis (2.5) — correct, reasoned.
+- PBQ 4 incident response ordering (4.7) — correct, reasoned.
+- PBQ 5 secure protocol ports (1.3) — correct, educated guess (443, 22, 636, 465).
+**Persistent gaps**: 3.2 downgraded to Moderate due to screened-subnet placement PBQ; 1.3 port mapping is a confidence follow-up.
+**Next session**: Recheck 3.2 with a new placement PBQ, drill secure protocol ports, then take the timed practice exam.
+
 <!--
 Template for new entries:
 

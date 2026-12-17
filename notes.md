@@ -11,7 +11,13 @@ _Notes added here after each wrong answer during quizzing. Include the objective
 - **2026-12-17 baseline:** No incorrect answers (25/25). Three correct answers were educated guesses and are logged under Decision Rules for revisit: 3.2 screened subnet, 3.2 ZTNA, and 3.3 tokenization.
 - **2026-12-18 Drill Q7 (4.4):** Question described a passive device copying every frame, including malformed frames, regardless of switch load. I chose **SPAN port**; correct answer is **Network TAP**. Confidence: lucky guess. Why SPAN is wrong: a SPAN (Switched Port Analyzer) port is a switch feature that mirrors selected traffic; it can drop frames under load and skip errored frames. A network TAP is a dedicated hardware splitter that copies traffic at the physical layer without competing for switch resources. **Retrieval:** Drill Q10 later asked the same distinction and I answered **Network TAP** correctly with reasoning; Drill S2 Q1 then verified it **knew cold**. Resolved.
 - **2026-12-18 Drill Session 2:** 10/10 correct — no misses. Q9 (agentless collection) and Q10 (excessive resource consumption) were correct; the user later confirmed both unrecorded confidence ratings were **knew it cold** (button timing), so 2.5 is now Strong.
-- **2026-12-18 Mixed Drill (Session 3):** 10/10 correct — no misses. Q2 confidence came back unanswered and is counted as **knew it cold** per the user’s clarification. The last open detail, 4.2 SSD sanitization, is resolved cold.
+- **2026-12-18 Mixed Drill (Session 3):** 10/10 correct — no misses. Q2 confidence came back unanswered and is counted as **knew it cold** per the user’s clarification. The last open detail, 4.2 sanitization, is resolved cold.
+- **2026-12-18 PBQ Quick Drill:** 4/5 correct.
+  - **PBQ 1 (3.2 screened-subnet placement) — WRONG.** Selected Internal HR database, Domain controller, and Employee workstation. Correct: Public web server, Public DNS server, Internet-facing mail relay. Confidence: reasoned. Fix: screened subnet holds only internet-facing systems between the outer and inner firewalls; internal databases, domain controllers, and workstations stay on the protected internal network. This is an application gap, so 3.2 is back to Moderate until a fresh placement check.
+  - **PBQ 2 (1.1 control types):** correct — knew cold.
+  - **PBQ 3 (2.5 directory traversal log):** correct — reasoned.
+  - **PBQ 4 (4.7 IR order):** correct — reasoned.
+  - **PBQ 5 (1.3 ports 443/22/636/465):** correct but **educated guess** — drill default ports once.
 
 ---
 
@@ -43,6 +49,13 @@ _Distinguishing patterns for commonly confused concepts. Added when a wrong answ
 - **Ownership vs impact analysis vs backout planning vs maintenance window (1.2):** **Ownership** = named person accountable for the change. **Impact analysis** = what could be affected. **Backout planning** = how to restore prior state. **Maintenance window** = approved time period for the change. Trigger: "which named person is accountable" = **ownership**.
 - **Log manipulation as an IoC (Indicator of Compromise) (2.5):** Deleted or altered logs, gaps, changed timestamps, or modified event details indicate an attacker trying to hide activity. Compare with account lockout, impossible travel, concurrent sessions, excessive resource consumption, and unusual outbound connections. Trigger: "deleted entries and changed timestamps" = **log manipulation**.
 
+### 2026-12-18 — PBQ Quick Drill rules
+
+- **Screened-subnet placement (3.2) — fix this first:** The screened subnet (formerly DMZ, Demilitarized Zone) sits between two firewalls and holds ONLY systems that must accept or broker traffic from untrusted networks: public web servers, public DNS (Domain Name System) servers, internet-facing mail relays, reverse proxies, and similar public-facing services. **Never place** internal HR (Human Resources) databases, domain controllers, employee workstations, file shares, or internal application servers there. Triggers: "public-facing / must accept internet traffic" = screened subnet; "internal / HR / domain controller / workstation" = protected internal network. The outer firewall allows required inbound traffic to the screened subnet; the inner firewall blocks almost all traffic from the screened subnet into the internal network.
+- **Directory traversal (2.5):** `../` sequences in a file parameter attempt to escape the intended web root and read files outside it. `200 OK` responses suggest possible success. Validate and canonicalize requested paths, use allowlists or fixed file identifiers, and run the web service with least privilege. SQL injection uses query syntax, XSS (Cross-Site Scripting) injects browser scripts, and command injection runs operating-system commands.
+- **Secure protocol default ports (1.3) — drill:** HTTPS (Hypertext Transfer Protocol Secure) 443/TCP; SSH (Secure Shell) and SFTP (SSH File Transfer Protocol) 22/TCP; LDAPS (Lightweight Directory Access Protocol over TLS/SSL) 636/TCP; SMTPS (Simple Mail Transfer Protocol Secure) 465/TCP. Compare with HTTP 80, FTP 21, Telnet 23, LDAP 389, SMTP relay 25, SMTP submission 587 (STARTTLS), and DNS 53. HTTPS = 443, SFTP = 22, LDAPS = 636, SMTPS = 465.
+- **Incident response order (4.7):** Detect/validate the alert → contain (isolate) → eradicate (remove malware and close the vector) → recover/restore from clean backup → monitor and capture lessons learned. Do not eradicate before containing, and do not restore before the cause is removed.
+
 ### 2026-12-18 — Drill Session 2 rules
 
 - **Network TAP vs SPAN (4.4) — resolved:** verified **cold** in Drill S2 Q1. Network TAP = passive hardware splitter on the link, copies every frame without switch load. SPAN port = switch feature that mirrors selected traffic and may drop under load. If the stem says "100% of traffic," "fiber link," "no switch CPU," or "rejects a mirror port," choose **Network TAP**.
@@ -68,6 +81,8 @@ _Memorable phrases, acronyms-within-acronyms, and other recall helpers._
 - **Avoid = stop doing it · Transfer = insure it · Mitigate = add controls · Accept = sign off.**
 - **RTO = time to restore · RPO = data loss in time · MTD = business’s maximum outage · MTTR = repair time · MTBF = time between failures.**
 - **Guardrails: least privilege, approvals, staging, logging, kill switch.**
+- **Screened subnet = public faces only.** Web server, public DNS server, internet-facing mail relay go there; HR database, domain controller, workstation stay inside.
+- **Ports to burn in: HTTPS 443 · SSH/SFTP 22 · LDAPS 636 · SMTPS 465.** Then recall 587 = submission STARTTLS, 389 = LDAP, 21 = FTP, 25 = SMTP relay.
 
 ---
 
@@ -78,7 +93,9 @@ _Patterns where real-world experience leads to the wrong exam answer. The exam o
 - **CVSS (Common Vulnerability Scoring System) base score is technical severity, not complete organizational risk.** A 9.8 on an isolated lab system with no sensitive data is still high severity, but contextual risk is lower than the same score on an exposed, regulated production host. Do not say "ignore it," and do not assume the CVSS number alone sets patch order.
 - **SPAN is not a TAP.** A SPAN port is a switch mirroring feature. A TAP is a separate hardware splitter that copies every frame. Do not treat them as interchangeable in monitoring design questions.
 - **Tokenization is not masking.** If the scenario needs a protected lookup table or vault to recover the original value, that is tokenization. If the format is preserved and the original is not needed, that is masking.
-- **Correct answers with "Educated guess" are fragile knowledge — all flags are now resolved.** SSD sanitization/disposal was verified cold in the Mixed Drill, and ZTNA, tokenization, and 2.5 were also resolved. No open confidence gaps remain. User clarification 2026-12-18: every confidence prompt that came back unanswered was “knew it cold” (the UI sent before the button click). Count an unanswered confidence prompt as cold when the answer is correct.
+- **Correct answers with "Educated guess" are fragile knowledge.** The latest educated guess is secure protocol port numbers (1.3): 443, 22, 636, 465. Drill those before the exam. All earlier flags (SSD sanitization, ZTNA, tokenization, 2.5) are resolved.
+- **Screened subnet is not a second internal network.** It is a small public-facing buffer between the outer and inner firewalls. Internal HR databases, domain controllers, and workstations never go there. The PBQ placement miss shows this boundary needs one more application check.
+- **Port 587 is not SMTPS 465.** 587 is authenticated client submission with STARTTLS; 465 is implicit TLS SMTPS. 636 is LDAPS; 389 is plain LDAP.
 
 ---
 
