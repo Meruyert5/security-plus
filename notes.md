@@ -10,7 +10,7 @@ _Notes added here after each wrong answer during quizzing. Include the objective
 
 - **2026-12-17 baseline:** No incorrect answers (25/25). Three correct answers were educated guesses and are logged under Decision Rules for revisit: 3.2 screened subnet, 3.2 ZTNA, and 3.3 tokenization.
 - **2026-12-18 Drill Q7 (4.4):** Question described a passive device copying every frame, including malformed frames, regardless of switch load. I chose **SPAN port**; correct answer is **Network TAP**. Confidence: lucky guess. Why SPAN is wrong: a SPAN (Switched Port Analyzer) port is a switch feature that mirrors selected traffic; it can drop frames under load and skip errored frames. A network TAP is a dedicated hardware splitter that copies traffic at the physical layer without competing for switch resources. **Retrieval:** Drill Q10 later asked the same distinction and I answered **Network TAP** correctly with reasoning; Drill S2 Q1 then verified it **knew cold**. Resolved.
-- **2026-12-18 Drill Session 2:** 10/10 correct — no misses. Q9 (agentless collection) and Q10 (excessive resource consumption) were correct, but confidence was not recorded.
+- **2026-12-18 Drill Session 2:** 10/10 correct — no misses. Q9 (agentless collection) and Q10 (excessive resource consumption) were correct; the user later confirmed both unrecorded confidence ratings were **knew it cold** (button timing), so 2.5 is now Strong.
 
 ---
 
@@ -60,7 +60,7 @@ _Patterns where real-world experience leads to the wrong exam answer. The exam o
 - **CVSS (Common Vulnerability Scoring System) base score is technical severity, not complete organizational risk.** A 9.8 on an isolated lab system with no sensitive data is still high severity, but contextual risk is lower than the same score on an exposed, regulated production host. Do not say "ignore it," and do not assume the CVSS number alone sets patch order.
 - **SPAN is not a TAP.** A SPAN port is a switch mirroring feature. A TAP is a separate hardware splitter that copies every frame. Do not treat them as interchangeable in monitoring design questions.
 - **Tokenization is not masking.** If the scenario needs a protected lookup table or vault to recover the original value, that is tokenization. If the format is preserved and the original is not needed, that is masking.
-- **Correct answers with "Educated guess" are fragile knowledge.** The remaining item to recheck is the SSD sanitization/disposal detail (4.2). ZTNA and tokenization are now resolved. 2.5 is 2/2 correct but confidence has not been recorded, so confirm it once with a confidence rating.
+- **Correct answers with "Educated guess" are fragile knowledge.** The one remaining item to recheck is the SSD sanitization/disposal detail (4.2). ZTNA, tokenization, and 2.5 are now resolved. User clarification 2026-12-18: every confidence prompt that came back unanswered was “knew it cold” — the UI sent before the button click. Do not treat an unrecorded confidence rating as a knowledge gap; if the answer is correct and the user later confirms, score it as cold.
 
 ---
 

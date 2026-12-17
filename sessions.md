@@ -35,6 +35,17 @@
 **Persistent gaps**: 2.5 is 2/2 correct but confidence has not been recorded; 4.2 SSD sanitization/disposal detail from Session 1 was an educated guess and should be rechecked once in mixed review
 **Next session**: 2.5 confidence check first, then 4.2 SSD sanitization quick recheck, then mixed scenario drill across all domains and a timed practice set.
 
+## 2026-12-18: Confidence Correction (User Clarification)
+
+**User clarification**: Every confidence prompt that came back unanswered was actually **knew it cold**; the response was sent before the button click registered.
+**Affected items**:
+- Baseline Q11 (2.5 malicious activity indicators) — correct, knew cold
+- Drill Session 2 Q9 (agentless collection, 4.4) — correct, knew cold
+- Drill Session 2 Q10 (excessive resource consumption, 2.5) — correct, knew cold
+**Score changes**: Objective 2.5 moves Moderate → Strong. All 27 objectives are now Strong.
+**Revised confidence totals**: 45 questions: 20 knew cold, 20 reasoned it out, 4 educated guesses, 1 lucky guess, 0 unrecorded.
+**Next session**: Recheck 4.2 SSD sanitization/disposal, then run a mixed scenario drill across all domains; move to a timed practice set next.
+
 <!--
 Template for new entries:
 
